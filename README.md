@@ -58,7 +58,7 @@ I made the eye holes 0.6 mm bigger than the eyes so there was enough room for th
 
 **Problem 2:** The sensor kept saying "No echo." It was a bad connection on the breadboard, so I moved the wires and it worked.
 
-**Problem 3:** The top drooped because hot glue wasn't strong enough to hold it. I fixed it after this photo, and the video at the top is the final product.
+**Problem 3:** The top drooped because hot glue wasn't strong enough to hold it. I fixed it with plastic glue and reinforced it with super glue. The video at the top is the final product.
 
 <img src="Photos/Bracket%20Drooping.jpg" alt="The bracket drooping" width="320">
 
