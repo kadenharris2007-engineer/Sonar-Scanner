@@ -2,6 +2,10 @@
 
 I built a sonar scanner that is able to detect objects in close proximity, exploring my curiosity of the defense industry through engineering. The part I designed myself was the mount, which connects to the top of the servo motor and gives a space to put the sound detector, connecting all the parts into one sonar scanner.
 
+![The sonar scanner running](Photos/Demo.gif)
+
+[Watch the full video](Photos/Demo%20Video.mp4)
+
 ## How Does It Work?
 
 The sensor works by sending out sound waves as a pulse and listening for the echo. The formula for this is (time x speed of sound) / 2. The division by two is because the sound has to travel to the object and back.
@@ -21,6 +25,8 @@ The sensor works by sending out sound waves as a pulse and listening for the ech
 - Servo: orange wire to pin 12
 - Both: power to 5V and ground to GND
 
+<img src="Photos/Wiring.jpg" alt="The wiring" width="420">
+
 ## Code
 
 I started by importing code from the [How To Mechatronics Arduino Radar project](https://howtomechatronics.com/projects/arduino-radar-project/) and changed the degrees at which the servo moves to understand that part of the code. It now goes from 5 to 175 degrees.
@@ -33,6 +39,14 @@ I started by importing code from the [How To Mechatronics Arduino Radar project]
 - Servo arm: 18.5 x 10 x 1.2 mm, designed a 38 x 10.4 x 1.4 mm slot so the arm could fit in either direction
 
 ![My three brackets in Fusion 360](Photos/All%203%20Brackets.png)
+
+Printed brackets: version 2 (black) and version 3 (white).
+
+![My printed brackets](Photos/Printed%20Brackets.jpg)
+
+The slot underneath for the servo arm:
+
+![The underside of the brackets](Photos/Printed%20Brackets%20Underside.jpg)
 
 ## Why My Design Choices?
 
