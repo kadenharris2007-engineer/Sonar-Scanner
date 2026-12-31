@@ -47,7 +47,7 @@ The Elegoo only has one regular 5V pin, so the sensor and servo share it through
 
 I drew the bracket in Fusion 360 and went through three versions of it.
 
-![Three versions of the sensor bracket in Fusion 360](images/bracket_v1_to_v3.png)
+![Three versions of the sensor bracket in Fusion 360](Photos/All%203%20Brackets.png)
 
 | Version | What was wrong | What I changed |
 |---|---|---|
@@ -79,7 +79,7 @@ The base holds the servo still while the top turns. In my first one, the servo p
 | Servo pocket | 22.8 × 12.4 mm | 23.6 × 13.0 mm |
 | Wire opening | 8.5 × 6 mm | 11 × 7 mm |
 
-<img src="images/base_v1_cad.png" alt="The servo base in Fusion 360" width="420">
+<img src="Photos/Base%20Version%201.png" alt="The servo base in Fusion 360" width="420">
 
 ## What Went Wrong?
 
@@ -103,7 +103,7 @@ The base holds the servo still while the top turns. In my first one, the servo p
 - **Why:** hot glue wasn't strong enough to hold the bracket level on the servo arm.
 - **Fix:** I'm still improving this one. My next design slides the sensor into grooves and centers it over the servo.
 
-<img src="images/bracket_v3_test.jpg" alt="The bracket tilting on the servo arm" width="360">
+<img src="Photos/Bracket%20Drooping.jpg" alt="The bracket tilting on the servo arm" width="360">
 
 ## What I Learned
 
@@ -120,17 +120,17 @@ The base holds the servo still while the top turns. In my first one, the servo p
 ## How to Run It
 
 1. Wire everything using the table above.
-2. Open `code/sonar_scanner/sonar_scanner.ino` in the Arduino IDE and upload it to the board.
+2. Open **SonarScanner.ino** (in the Code folder) in the Arduino IDE and upload it to the board.
 3. Close the Serial Monitor, because only one program can use the port at a time.
-4. Open `code/sonar_display/sonar_display.pde` in Processing, change `COM3` to your port, and press Run.
+4. Open **SonarDisplay.pde** in Processing, change `COM3` to your port, and press Run.
 
 ## What's in Here
 
 | Folder | What's inside |
 |---|---|
-| [`code`](code) | The Arduino code and the Processing radar screen |
-| [`cad`](cad) | The 3D models. Click any `.stl` file to spin it around right on GitHub |
-| [`images`](images) | Photos and Fusion 360 screenshots |
+| [Code](Code) | The Arduino code and the Processing radar screen |
+| [3D Models](3D%20Models) | The 3D models. Click any of them to spin it around right on GitHub |
+| [Photos](Photos) | Photos and Fusion 360 screenshots |
 
 ## Credits
 
