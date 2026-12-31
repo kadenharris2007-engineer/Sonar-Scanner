@@ -1,109 +1,137 @@
-# Ultrasonic Sonar Scanner with a Custom 3D-Printed Sensor Mount
+# Ultrasonic Sonar Scanner with a Custom 3D-Printed Mount
 
-An Arduino-based sonar "radar" that sweeps an HC-SR04 ultrasonic sensor back and forth on an SG90 servo and draws detected objects on a live radar screen. I designed and 3D-printed the sensor-to-servo mount myself in Fusion 360 and iterated on it after test fits.
+I built a sonar scanner that detects nearby objects and shows them on a live radar screen. I got into it because I'm curious about the defense industry, and I wanted to understand how something like radar works by building a small version myself. The part I designed is the mount, which holds the sensor on top of the servo so they turn together.
 
-> **TODO:** Add a photo of the finished build and a short demo video here.
+**Built with:** Arduino (Elegoo Mega 2560), Processing, Fusion 360, Bambu Lab 3D printer
 
----
+## What It Does
 
-## What it does
-- The servo sweeps the sensor from 15° to 165° and back.
-- At each angle the HC-SR04 sends an ultrasonic pulse and times the echo.
-  Distance = (echo time × speed of sound) ÷ 2, since the sound travels out and back.
-- The Arduino sends `angle,distance` to the laptop over USB, and a Processing sketch draws a live radar display.
+- Sweeps the sensor across 170° (from 5° to 175°) and back
+- Takes a distance reading at every 1°
+- Draws a live radar screen on my laptop with the angle and distance
+- Shows anything closer than 40 cm in red
+
+## How Does It Work?
+
+The sensor sends out a pulse of sound, listens for the echo, and times how long it takes to come back.
+
+**distance = (time × speed of sound) ÷ 2**
+
+You divide by two because the sound travels to the object *and* back, so the time covers the distance twice.
+
+The servo turns the sensor one degree at a time. At each step the Arduino sends the angle and distance to my laptop, and a Processing sketch draws the radar.
 
 ## Hardware
-| Part | Source |
-|---|---|
-| Elegoo Mega 2560 board | Elegoo Mega 2560 Most Complete Starter Kit |
-| HC-SR04 ultrasonic sensor | Kit |
-| SG90 micro servo | Kit |
-| 830-point breadboard + jumper wires | Kit |
-| Sensor mount (bracket) | **Designed by me** in Fusion 360, printed in PLA |
+
+- Elegoo Mega 2560 board
+- HC-SR04 ultrasonic sensor
+- SG90 micro servo
+- 830-point breadboard and jumper wires
+- 3D-printed sensor bracket and servo base (PLA)
 
 ## Wiring
-| Component | Pin | Mega 2560 |
+
+| Part | Pin | Goes to |
 |---|---|---|
-| HC-SR04 | VCC | 5V (via + rail) |
-| HC-SR04 | GND | GND (via − rail) |
-| HC-SR04 | Trig | D2 |
-| HC-SR04 | Echo | D9 |
-| SG90 servo | Red | 5V (via + rail) |
-| SG90 servo | Brown | GND (via − rail) |
-| SG90 servo | Orange (signal) | D12 |
+| Ultrasonic sensor | VCC | 5V |
+| Ultrasonic sensor | GND | GND |
+| Ultrasonic sensor | Trig | Pin 2 |
+| Ultrasonic sensor | Echo | Pin 9 |
+| Servo | Red | 5V |
+| Servo | Brown | GND |
+| Servo | Orange | Pin 12 |
 
-> **TODO:** Add a wiring photo.
+The Elegoo only has one regular 5V pin, so the sensor and servo share it through the breadboard.
 
-## Software
-The Arduino sketch and Processing radar display are adapted from the
-[How To Mechatronics Arduino Radar Project](https://howtomechatronics.com/projects/arduino-radar-project/).
+## Designing the Mount
 
-**Changes I made:**
-- Fixed a typo in the original sketch (`#include <Servo.h>.`)
-- Updated the pins and serial port for my Mega 2560 setup
-- **TODO:** List any other changes (for example, a timeout on `pulseIn` so the sweep doesn't stall when there's no echo)
+I drew the bracket in Fusion 360 and went through three versions of it.
 
----
+![Three versions of the sensor bracket in Fusion 360](images/bracket_versions.png)
 
-## Sensor mount design (Fusion 360)
-
-### Requirements
-- Hold the HC-SR04 facing forward with both transducers ("eyes") unobstructed
-- Attach to the SG90's single-sided servo arm and rotate with it
-- Leave the servo free to sweep (nothing touching the servo body)
-- Print without supports on a hobby 3D printer
+| Version | What was wrong | What I changed |
+|---|---|---|
+| v1 | The 6 mm hole was too small for the round part of the servo arm, so the bracket wouldn't sit flat | Made the hole 9 mm and added a slot so the arm sits straight |
+| v2 | The sensor was loose in the eye holes, and parts on the front of the board kept it from sitting flat | Went from 17.1 mm to 16.3 mm eye holes, made the slot tighter, and cut two notches |
+| v3 | This is the one I'm using | |
 
 ### Measurements
-| Feature | Measured | Design value |
+
+| Part | What I measured | What I designed |
 |---|---|---|
-| Eye spacing (center to center) | 26.5–27 mm | 26.75 mm |
-| Eye diameter | ~16.5 mm (spacing − 10 mm gap) | 17.1 mm hole (+0.6 mm clearance) |
-| Board size | ~45–49.5 × 20 mm | 52 × 24 mm back plate |
-| Servo arm | ~18.5 mm long, ~10 mm wide, ~1.2 mm thick | 38 × 10.4 × 1.4 mm slot |
+| Space between the eyes | 26.5–27 mm | 26.75 mm |
+| Eye diameter | about 16.5 mm | 17.1 mm in v1 and v2, 16.3 mm in v3 |
+| Sensor board | 45 × 20 mm | 52 × 24 mm back plate |
+| Servo arm | 18.5 × 10 × 1.2 mm | 38 × 10.2 × 1.4 mm slot, so the arm fits facing either way |
 
-### Design decisions and why
-- **L-shaped bracket** (52 × 24 × 2.5 mm plate, 22.5 × 3 mm base): simple to print and strong enough for a light sensor.
-- **Sensor mounted upside down:** the HC-SR04's header pins stick out the bottom edge, so flipping the sensor keeps the pins clear of the base and routes the wires up and away from the servo.
-- **0.6 mm clearance on the eye holes:** FDM prints come out slightly undersized, so the holes need extra room.
-- **2 mm fillet on the inside corner:** the corner is the highest-stress point, and rounding it spreads the stress.
-- **Printed on its side:** layer lines wrap around the corner instead of running across it, so the corner is less likely to snap.
+### Why My Design Choices?
 
-### Design iterations
-| Version | Problem found | Cause | Fix |
-|---|---|---|---|
-| v1 (CAD) | Eye holes didn't cut | Extrude wasn't set to **Cut** | Re-ran the extrude as a cut and checked by hiding the sketches |
-| v1 (print) | Bracket wouldn't sit flat on the servo arm | 6 mm clearance hole was smaller than the arm's center hub | Measured the hub and widened the hole to 9 mm |
-| v1 (print) | Bracket didn't stay balanced/aligned on the arm | Nothing located the arm under the base | Added a 38 × 10.4 × 1.4 mm slot so the arm presses in and stays straight |
-| Assembly | Servo horn screw wouldn't go in by hand | Self-tapping screw cuts its own threads in the plastic shaft | Used a press fit on the splined shaft; the sensor is light enough that it holds |
+- **Bigger eye holes at first:** I made them 0.6 mm bigger than the eyes because prints tend to come out a little small. That turned out to be too much, so I tightened them in v3.
+- **Sensor upside down:** the four pins stick out of the bottom of the board. Flipping it points them up, so the wires stay out of the way.
+- **Rounded inside corner:** that corner takes the most stress, and rounding it makes it less likely to snap.
 
-> **TODO:** Add a photo of v1 next to v2, and Fusion screenshots.
+### The Servo Base
 
-### Assembly
-1. Center the servo (run the sketch and stop it at about 90°).
-2. Press the single-sided arm onto the shaft, pointing sideways.
-3. Press the arm into the bracket's slot and glue it (glue only between the arm and the bracket, never on the servo body).
-4. Insert the sensor upside down from behind, eyes through the holes.
-5. Connect the jumper wires with some slack so they don't pull during the sweep.
+The base holds the servo still while the top turns. In my first one, the servo pocket was too tight and there wasn't enough room for the wires, so I made both bigger.
 
----
+| | v1 | v2 |
+|---|---|---|
+| Servo pocket | 22.8 × 12.4 mm | 23.6 × 13.0 mm |
+| Wire opening | 8.5 × 6 mm | 11 × 7 mm |
 
-## Results
-> **TODO:** Radar screenshot, demo video, and how well it detected objects at different distances.
+<img src="images/servo_base.png" alt="The servo base in Fusion 360" width="420">
 
-## What I learned
-> **TODO:** 2–4 sentences in your own words, e.g. measuring before designing, designing in clearance for 3D printing, and iterating after test fits.
+## What Went Wrong?
 
-## Next steps
-- Trace the servo arm's exact outline (Fusion canvas) for a perfect-fit slot
-- Test distance accuracy against a tape measure and plot the error
-- Correct the speed of sound for air temperature using the kit's DHT11 sensor
+**Problem 1: The bracket wouldn't sit flat**
 
-## Repo layout
-```
-/code     Arduino sketch + Processing radar sketch
-/cad      Fusion 360 file (.f3d) and STL files for v1 and v2
-/images   Photos, screenshots, wiring
-```
+- **Why:** my 6 mm hole was smaller than the round part of the servo arm.
+- **Fix:** I made it 9 mm and added a slot for the arm.
+
+**Problem 2: The sensor kept saying "No echo"**
+
+- **Why:** it was a bad connection on the breadboard, not a bad sensor.
+- **Fix:** I tested the sensor by itself, powered it straight from the Elegoo, and it worked. Then I moved the power to a different spot on the breadboard.
+
+**Problem 3: The base spun**
+
+- **Why:** when the servo turns the top one way, it pushes the base the other way.
+- **Fix:** the base has to be held down so only the top moves.
+
+**Problem 4: The top drooped**
+
+- **Why:** hot glue wasn't strong enough to hold the bracket level on the servo arm.
+- **Fix:** I'm still improving this one. My next design slides the sensor into grooves and centers it over the servo.
+
+<img src="images/drooping_bracket.jpg" alt="The bracket tilting on the servo arm" width="360">
+
+## What I Learned
+
+- Being accurate and precise with your measurements is crucial to getting 3D-printed parts to fit. Even 0.2 mm changed how tight the slot was.
+- I learned how to wire a breadboard, and how to find a problem by testing one part at a time instead of guessing.
+- If I were to reattempt this project, I would print a small test piece to check the fit before printing the whole part.
+
+## Next Steps
+
+- Test the accuracy against a tape measure
+- Print and test the slide-in sensor holder
+- Get the buzzer working (the code has it on pin 8, so it beeps faster as something gets closer)
+
+## How to Run It
+
+1. Wire everything using the table above.
+2. Open `code/radar_sketch/radar_sketch.ino` in the Arduino IDE and upload it to the board.
+3. Close the Serial Monitor, because only one program can use the port at a time.
+4. Open `code/radar_display/radar_display.pde` in Processing, change `COM3` to your port, and press Run.
+
+## What's in Here
+
+| Folder | What's inside |
+|---|---|
+| [`code`](code) | The Arduino code and the Processing radar screen |
+| [`cad`](cad) | The 3D models. Click any `.stl` file to spin it around right on GitHub |
+| [`images`](images) | Photos and Fusion 360 screenshots |
 
 ## Credits
-Radar sketch and Processing display adapted from How To Mechatronics. Sensor mount designed by me.
+
+The code is adapted from the [How To Mechatronics Arduino Radar Project](https://howtomechatronics.com/projects/arduino-radar-project/). I used AI tools to help with my code changes and to model the v2 base and the slide-in sensor holder from my measurements.
