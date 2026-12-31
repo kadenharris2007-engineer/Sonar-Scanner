@@ -11,9 +11,9 @@ float pixsDistance;
 int iAngle, iDistance;
 
 void setup() {
-  size(1200, 700);          // make smaller (e.g. 1000, 600) if it doesn't fit your screen
+  size(1200, 700);         
   smooth();
-  // >>> Change "COM3" to the port shown in Arduino IDE -> Tools -> Port <<<
+  
   myPort = new Serial(this, "COM3", 9600);
   myPort.bufferUntil('.');  // read until each "." the Arduino sends
 }
@@ -33,7 +33,7 @@ void draw() {
 
 void serialEvent(Serial myPort) {
   data = myPort.readStringUntil('.');
-  if (data == null) return;                 // nothing arrived yet
+  if (data == null) return;                 
   data = trim(data.substring(0, data.length() - 1));   // drop the "."
   int index1 = data.indexOf(",");
   if (index1 < 1) return;                   // skip broken or partial messages
